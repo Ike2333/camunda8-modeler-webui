@@ -1,0 +1,153 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+.app-content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* View Panel */
+.view-panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.view-panel.active {
+  display: block;
+  z-index: 1;
+}
+
+.view-panel.hidden {
+  visibility: hidden;
+  z-index: 0;
+}
+
+/* BPMN Modeler Wrapper */
+.bpmn-modeler-wrapper {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+/* BPMN Canvas */
+.bpmn-canvas {
+  flex: 1;
+  height: 100%;
+  background: #fafafa;
+  overflow: hidden;
+  position: relative;
+}
+
+.bpmn-canvas .djs-container {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+/* 确保拖拽层级正确 */
+.djs-drag-active {
+  z-index: 1000 !important;
+}
+
+.djs-dragger {
+  z-index: 1000 !important;
+}
+
+.djs-dragging {
+  opacity: 0.7;
+}
+
+/* Properties Panel */
+.bpmn-properties-panel {
+  width: 320px;
+  height: 100%;
+  overflow-y: auto;
+  border-left: 1px solid #e0e0e0;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+/* Properties Panel Customization */
+.bpmn-properties-panel .bio-properties-panel {
+  --text-color: #333;
+  --header-background-color: #fafafa;
+  --group-background-color: #fff;
+  --input-background-color: #fff;
+  --input-border-color: #ccc;
+  --input-focus-border-color: #1a73e8;
+}
+
+/* Palette Customization */
+.djs-palette {
+  top: 12px !important;
+  left: 12px !important;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.djs-palette .entry:hover {
+  background: #f0f0f0;
+}
+
+/* Context Pad Customization */
+.djs-context-pad {
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Popup Menu Customization */
+.djs-popup {
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Scrollbar Styling */
+.bpmn-properties-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.bpmn-properties-panel::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.bpmn-properties-panel::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.bpmn-properties-panel::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .bpmn-properties-panel {
+    width: 280px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bpmn-properties-panel {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 100%;
+    max-width: 320px;
+    z-index: 100;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+  }
+
+  .bpmn-properties-panel.open {
+    transform: translateX(0);
+  }
+}
